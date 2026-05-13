@@ -22,22 +22,27 @@ public class Order {
         if (o == null || getClass() != o.getClass())
             return false;
         Order order = (Order) o;
-        if (basket == null && order.basket == null)
+        if (basket == null && order.basket == null) {
             return true;
-        if (basket == null || order.basket != null)
+        }
+        if (basket == null || order.basket == null) {
             return false;
-        if (basket.length != order.basket.length)
+        }
+        if (basket.length != order.basket.length) {
             return false;
+        }
         for (int i = 0; i < basket.length; i++) {
             if (basket[i] == null && order.basket[i] == null) {
                 continue;
-            } else if (basket[i]==null || order.basket[i] != null) {
-                basket[1].equals(order.basket[i]);
-
+            } else if (basket[i] == null || order.basket[i] == null) {
+                return false;
+            }
+            if (!basket[i].equals(order.basket[i])) {
+                return false;
             }
         }
 
-        return Objects.equals(customer, order.customer) && Arrays.equals(basket, order.basket);
+        return Objects.equals(customer, order.customer);
     }
 
 }
